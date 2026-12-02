@@ -14,9 +14,9 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 
 | 語言 | 補丁檔 | 版本 |
 |---|---|---|
-| 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v3.0.ips` | v3.0 |
-| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.3.ips` | v1.3 |
-| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.5.ips` | v1.5 |
+| 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips` | v1.8 |
+| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.0.ips` | v1.0 |
+| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips` | v1.0 |
 
 三個補丁都係標準 IPS 格式（`PATCH` … `EOF`），offset 係 **絕對檔案位置**。
 
@@ -52,12 +52,12 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 ### 用法 A：內置工具（只用 Python 3，冇其他 dependency）
 
 ```bash
-python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-TW_v3.0.ips out_tw.sfc
-python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-CN_v1.3.ips out_cn.sfc
-python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-HK_v1.5.ips out_hk.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips out_tw.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-CN_v1.0.ips out_cn.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips out_hk.sfc
 
 # 睇補丁內容 / 核對輸出
-python3 patches/ips_tool.py info  patches/Battle_Dodge_Ball_II_ZH-TW_v3.0.ips
+python3 patches/ips_tool.py info  patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips
 python3 patches/ips_tool.py verify out_tw.sfc
 ```
 
@@ -81,13 +81,28 @@ Windows 用戶可以直接跑 `patches/打補丁.bat`（需要 Python 3，可以
 
 ---
 
-## 4. 內容
+## 4. 打完成之後嘅 ROM 校驗
+
+| 語言 | 大小 | CRC32 | SHA-256 |
+|---|---|---|---|
+| 繁體中文 ZH-TW v1.8 | 2,097,152 | `d8bd61e3` | `00d3dcb9a3ee8155b416fbafe70c38510c91c75e9c7185ef12f0c5a9e6cc388a` |
+| 简体中文 ZH-CN v1.0 | 2,097,152 | `6dc55b8a` | `a44cac02eeaf605447a0ea67a5057733365581370d820d6b3ec7b7a48e26c4ec` |
+| 粵語香港 ZH-HK v1.0 | 2,097,152 | `c04aa284` | `ecb8fd987b1ad9eff35825af6d502c74d093b76d57e3f1b5834b80d7e9c38fd4` |
+
+用 `python3 patches/ips_tool.py verify <rom.sfc>` 核對。
+
+> 補丁會把 1.5 MB 原版擴容成 2 MB（新增 bank 放中文字型同 65c816 字型引擎），
+> 所以漢化 ROM 大過原版係正常嘅。
+
+---
+
+## 5. 內容
 
 ```
 patches/
-  Battle_Dodge_Ball_II_ZH-TW_v3.0.ips   繁體中文補丁
-  Battle_Dodge_Ball_II_ZH-CN_v1.3.ips   简体中文補丁
-  Battle_Dodge_Ball_II_ZH-HK_v1.5.ips   粵語（香港）補丁
+  Battle_Dodge_Ball_II_ZH-TW_v1.8.ips   繁體中文補丁
+  Battle_Dodge_Ball_II_ZH-CN_v1.0.ips   简体中文補丁
+  Battle_Dodge_Ball_II_ZH-HK_v1.0.ips   粵語（香港）補丁
   ips_tool.py                           打補丁工具（python3，零 dependency）
   打補丁.bat                             Windows 一鍵打補丁
   IPS格式說明.txt                         IPS 格式 + 擴容說明
@@ -98,7 +113,7 @@ LICENSE                                 本 repo 授權
 
 ---
 
-## 5. 授權 / License
+## 6. 授權 / License
 
 - **翻譯文字、中文字型（glyph）、65c816 動態字型引擎、IPS 補丁及工具**：
   作者 **Ashley Yan**，授權 **CC BY-NC-SA 4.0**
@@ -109,13 +124,13 @@ LICENSE                                 本 repo 授權
 遊戲本體《バトルドッジボールII》版權屬原版權方（BANPRESTO / Bandai），
 本翻譯與其無任何關聯，亦無任何官方認可。
 
-## 6. Credits
+## 7. Credits
 
 - 原作：BANPRESTO / Bandai — *バトルドッジボールII*(1993, Super Famicom, 開發 NOVA)
 - 中文翻譯 / 字型 / 補丁：**Ashley Yan**
 - 技術：標準 IPS 補丁格式 + 65c816 動態中文字型引擎（HiROM 擴容 bank）
 
-## 7. 相關連結
+## 8. 相關連結
 
 - 同系列漢化：[Motteke Oh! Dorobou](https://github.com/PSPNDSGBASP/motteke-oh-dorobou-zh)、
   [Kingyo Chuuihou](https://github.com/PSPNDSGBASP/kingyo-chuihou-zh)、
