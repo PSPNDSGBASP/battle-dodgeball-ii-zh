@@ -1,0 +1,31 @@
+IPS 補丁格式說明（《バトルドッジボールII》漢化）
+
+1. 檔案結構
+   - 開頭 5 bytes：ASCII "PATCH"
+   - 之後係一串 record
+   - 結尾 3 bytes：ASCII "EOF"
+
+2. 每個 record
+   - 3 bytes：offset，24-bit big-endian，係目標 ROM 嘅「絕對檔案位置」
+     （唔係相對 delta，唔係 SNES 記憶體位址）
+   - 2 bytes：length，big-endian
+   - length > 0 ：跟住 length bytes 嘅 data
+   - length == 0：RLE record，跟住 2 bytes count（big-endian）+ 1 byte value，
+     即係連續 count 個 value
+
+3. 重要：要先擴容
+   呢啲補丁會寫入原版 ROM 冇嘅 HiROM bank（$21 以上放中文字型同 65c816 字型引擎），
+   所以唔可以直接打落原版 cartridge image。必須先將 ROM 用 0 補到補丁需要嘅大小，
+   再套 IPS：
+
+       乾淨原版 ROM  ->  + 0 補到需要大小  ->  IPS  ->  漢化 ROM
+
+   patches/ips_tool.py 已經幫你自動做齊，唔使手動擴容
+   （佢會自己計最高 offset，自動決定輸出大小）。
+
+4. 用法
+   python3 ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-TW_v3.0.ips out.sfc
+   python3 ips_tool.py info  patches/Battle_Dodge_Ball_II_ZH-TW_v3.0.ips
+   python3 ips_tool.py verify out.sfc
+
+   想用 Flips / Lunar IPS / Rom Patcher JS 都得，但記得先擴容。
