@@ -12,11 +12,11 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 
 ## 1. 漢化補丁（IPS）
 
-| 語言 | 補丁檔 | 版本 |
-|---|---|---|
-| 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips` | v1.8 |
-| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips` | **v1.1** |
-| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips` | v1.0 |
+| 語言 | 補丁檔 | 版本 | 大小 | SHA-256 |
+|---|---|---|---|---|
+| 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips` | v1.8 | 533,927 B | `a00c84f8cd817066222c2a98692495f6fb8fb6e0a5830d595cff9e17c340415f` |
+| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips` | **v1.1** | 533,926 B | `f80fcb1d77f73fa515446161bd9ed1b0ea4e61cec782dda9369227ddad76a3ce` |
+| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips` | v1.0 | 533,941 B | `281eae4cf3aaa9b90532a1084c0beef58e3064c300637b639eab90ba75ac636c` |
 
 三個補丁都係標準 IPS 格式（`PATCH` … `EOF`），offset 係 **絕對檔案位置**。
 
