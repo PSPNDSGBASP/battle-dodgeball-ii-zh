@@ -62,7 +62,22 @@ def parse_ips(path):
 
 
 def patch_target_size(recs):
+    """Highest byte offset touched by the patch."""
     return max((r[0] + (1 if r[3] else r[1])) for r in recs)
+
+
+def round_up_pow2(n):
+    """Round up to the next power of two (min 1 byte).
+
+    A patch whose last touched byte is at e.g. 0x3FFFE1 must still be
+    applied to a full 4 MB ROM -- the font banks live at the tail of the
+    last megabyte, so truncating the output to the exact last touched
+    byte would cut them off.  Rounding up to a power of two matches how
+    these ROMs are normally expanded (1 MB -> 2 MB -> 4 MB).
+    """
+    if n <= 1:
+        return 1
+    return 1 << (n - 1).bit_length()
 
 
 def cmd_info(path):
@@ -85,7 +100,7 @@ def cmd_info(path):
 def cmd_apply(base_path, patch_path, out_path):
     base = open(base_path, "rb").read()
     _, recs = parse_ips(patch_path)
-    need = patch_target_size(recs)
+    need = round_up_pow2(patch_target_size(recs))
     if len(base) > need:
         raise SystemExit(
             f"base ROM is larger than the patch target size ({len(base)} > {need})")

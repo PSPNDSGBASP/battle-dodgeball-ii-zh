@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IPS patch applier for 《バトルドッジボール 闘球大激突!》 (Battle Dodgeball / SD 英雄躲避球) Chinese patches.
+"""IPS patch applier for 《バトルドッジボールII》(Battle Dodgeball II / SD 英雄躲避球 2) Chinese patches.
 
 Record layout (standard IPS):
     3 bytes offset (24-bit big-endian, ABSOLUTE address in the target ROM)
@@ -9,11 +9,14 @@ Record layout (standard IPS):
     file starts with "PATCH" and ends with "EOF"
 
 IMPORTANT -- the patch does NOT apply to the clean cartridge image as-is.
-The translation adds Chinese font tiles and helper code to LoROM banks that
-the original cartridge does not have, so the ROM has to be expanded to 2 MB
-(the added bytes are zero) BEFORE the patch is applied:
+The translation adds Chinese font tiles and helper code to HiROM banks that
+the original cartridge does not have, so the ROM has to be expanded (zero
+padding) BEFORE the patch is applied:
 
-    clean JP ROM  ->  + zero padding to 2 MB  ->  IPS  ->  2 MB
+    clean JP ROM (1.5 MB)  ->  + zero padding  ->  IPS  ->  expanded ROM
+
+The required output size is derived from the patch itself (highest offset
+touched), so this tool works no matter how far the patch reaches.
 
 The offsets in these patches are absolute file offsets, not deltas from the
 previous record.
@@ -30,8 +33,8 @@ import os
 import sys
 import zlib
 
-# The patches write up to offset 0x1FFFFF, so the target image is 2 MB.
-TARGET_SIZE = 2 * 1024 * 1024
+# Clean Japanese cartridge image size (Battle Dodgeball II).
+BASE_SIZE = 1572864  # 1.5 MB, 24 x 64KB
 
 
 def parse_ips(path):
@@ -58,17 +61,36 @@ def parse_ips(path):
     return d, recs
 
 
+def patch_target_size(recs):
+    """Highest byte offset touched by the patch."""
+    return max((r[0] + (1 if r[3] else r[1])) for r in recs)
+
+
+def round_up_pow2(n):
+    """Round up to the next power of two (min 1 byte).
+
+    A patch whose last touched byte is at e.g. 0x3FFFE1 must still be
+    applied to a full 4 MB ROM -- the font banks live at the tail of the
+    last megabyte, so truncating the output to the exact last touched
+    byte would cut them off.  Rounding up to a power of two matches how
+    these ROMs are normally expanded (1 MB -> 2 MB -> 4 MB).
+    """
+    if n <= 1:
+        return 1
+    return 1 << (n - 1).bit_length()
+
+
 def cmd_info(path):
     d, recs = parse_ips(path)
     rle = sum(1 for r in recs if r[3])
     written = sum(r[1] for r in recs)
-    maxoff = max((r[0] + (1 if r[3] else r[1])) for r in recs)
+    maxoff = patch_target_size(recs)
     print(f"file        : {os.path.basename(path)}")
     print(f"size        : {len(d)} bytes")
     print(f"sha256      : {hashlib.sha256(d).hexdigest()}")
     print(f"records     : {len(recs)} ({rle} RLE)")
     print(f"bytes written: {written}")
-    print(f"max offset  : 0x{maxoff:X}  -> target ROM size {maxoff} bytes")
+    print(f"max offset  : 0x{maxoff:X}  -> output ROM size {maxoff} bytes ({maxoff / 1048576:.2f} MB)")
     print()
     print("offset      len   kind")
     for off, ln, val, is_rle in recs:
@@ -78,11 +100,11 @@ def cmd_info(path):
 def cmd_apply(base_path, patch_path, out_path):
     base = open(base_path, "rb").read()
     _, recs = parse_ips(patch_path)
-    need = max((r[0] + (1 if r[3] else r[1])) for r in recs)
-    target = max(need, TARGET_SIZE)
-    if len(base) > target:
-        raise SystemExit(f"base ROM is larger than the target size ({len(base)} > {target})")
-    rom = bytearray(base + b"\x00" * (target - len(base)))
+    need = round_up_pow2(patch_target_size(recs))
+    if len(base) > need:
+        raise SystemExit(
+            f"base ROM is larger than the patch target size ({len(base)} > {need})")
+    rom = bytearray(base + b"\x00" * (need - len(base)))
     for off, ln, val, is_rle in recs:
         if is_rle:
             rom[off:off + ln] = bytes([val]) * ln
