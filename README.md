@@ -15,7 +15,7 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 | 語言 | 補丁檔 | 版本 |
 |---|---|---|
 | 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips` | v1.8 |
-| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.0.ips` | v1.0 |
+| 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips` | **v1.1** |
 | 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips` | v1.0 |
 
 三個補丁都係標準 IPS 格式（`PATCH` … `EOF`），offset 係 **絕對檔案位置**。
@@ -53,7 +53,7 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 
 ```bash
 python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips out_tw.sfc
-python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-CN_v1.0.ips out_cn.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips out_cn.sfc
 python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips out_hk.sfc
 
 # 睇補丁內容 / 核對輸出
@@ -86,7 +86,7 @@ Windows 用戶可以直接跑 `patches/打補丁.bat`（需要 Python 3，可以
 | 語言 | 大小 | CRC32 | SHA-256 |
 |---|---|---|---|
 | 繁體中文 ZH-TW v1.8 | 2,097,152 | `d8bd61e3` | `00d3dcb9a3ee8155b416fbafe70c38510c91c75e9c7185ef12f0c5a9e6cc388a` |
-| 简体中文 ZH-CN v1.0 | 2,097,152 | `6dc55b8a` | `a44cac02eeaf605447a0ea67a5057733365581370d820d6b3ec7b7a48e26c4ec` |
+| 简体中文 ZH-CN v1.1 | 2,097,152 | `545f3c41` | `ff45d95de906168ad3de194b1bf0fc918b82207f05ee2350518b61188702bd61` |
 | 粵語香港 ZH-HK v1.0 | 2,097,152 | `c04aa284` | `ecb8fd987b1ad9eff35825af6d502c74d093b76d57e3f1b5834b80d7e9c38fd4` |
 
 用 `python3 patches/ips_tool.py verify <rom.sfc>` 核對。
@@ -101,7 +101,7 @@ Windows 用戶可以直接跑 `patches/打補丁.bat`（需要 Python 3，可以
 ```
 patches/
   Battle_Dodge_Ball_II_ZH-TW_v1.8.ips   繁體中文補丁
-  Battle_Dodge_Ball_II_ZH-CN_v1.0.ips   简体中文補丁
+  Battle_Dodge_Ball_II_ZH-CN_v1.1.ips   简体中文補丁
   Battle_Dodge_Ball_II_ZH-HK_v1.0.ips   粵語（香港）補丁
   ips_tool.py                           打補丁工具（python3，零 dependency）
   打補丁.bat                             Windows 一鍵打補丁
