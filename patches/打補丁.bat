@@ -20,13 +20,13 @@ if not exist "battle_dodgeball_ii_jp.sfc" (
 echo   選擇語言：
 echo     1 = 繁體中文 (ZH-TW v1.8)
 echo     2 = 简体中文 (ZH-CN v1.1)
-echo     3 = 粵語香港 (ZH-HK v1.0)
+echo     3 = 粵語香港 (ZH-HK v1.1)
 echo.
 set /p choice="  選擇 [1-3]: "
 
 if "%choice%"=="1" set PATCH=Battle_Dodge_Ball_II_ZH-TW_v1.8.ips&set OUT=battle_dodgeball_ii_tw.sfc
 if "%choice%"=="2" set PATCH=Battle_Dodge_Ball_II_ZH-CN_v1.1.ips&set OUT=battle_dodgeball_ii_cn.sfc
-if "%choice%"=="3" set PATCH=Battle_Dodge_Ball_II_ZH-HK_v1.0.ips&set OUT=battle_dodgeball_ii_hk.sfc
+if "%choice%"=="3" set PATCH=Battle_Dodge_Ball_II_ZH-HK_v1.1.ips&set OUT=battle_dodgeball_ii_hk.sfc
 
 if "%PATCH%"=="" (
   echo   [錯誤] 選擇無效

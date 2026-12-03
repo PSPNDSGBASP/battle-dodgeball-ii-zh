@@ -16,7 +16,7 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 |---|---|---|---|---|
 | 繁體中文（台港） | `patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips` | v1.8 | 533,927 B | `a00c84f8cd817066222c2a98692495f6fb8fb6e0a5830d595cff9e17c340415f` |
 | 简体中文 | `patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips` | **v1.1** | 533,926 B | `f80fcb1d77f73fa515446161bd9ed1b0ea4e61cec782dda9369227ddad76a3ce` |
-| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips` | v1.0 | 533,941 B | `281eae4cf3aaa9b90532a1084c0beef58e3064c300637b639eab90ba75ac636c` |
+| 粵語（香港） | `patches/Battle_Dodge_Ball_II_ZH-HK_v1.1.ips` | **v1.1** | 533,941 B | `7e0537b2f64a6f5b4341531a51cbcd980dd83933883bd4e92660effec4e6686e` |
 
 三個補丁都係標準 IPS 格式（`PATCH` … `EOF`），offset 係 **絕對檔案位置**。
 
@@ -54,7 +54,7 @@ SD 高達、咸蛋超人、幪面超人 crossover 躲避球遊戲嘅第二集（
 ```bash
 python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips out_tw.sfc
 python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-CN_v1.1.ips out_cn.sfc
-python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-HK_v1.0.ips out_hk.sfc
+python3 patches/ips_tool.py apply "原版.sfc" patches/Battle_Dodge_Ball_II_ZH-HK_v1.1.ips out_hk.sfc
 
 # 睇補丁內容 / 核對輸出
 python3 patches/ips_tool.py info  patches/Battle_Dodge_Ball_II_ZH-TW_v1.8.ips
@@ -87,7 +87,7 @@ Windows 用戶可以直接跑 `patches/打補丁.bat`（需要 Python 3，可以
 |---|---|---|---|
 | 繁體中文 ZH-TW v1.8 | 2,097,152 | `d8bd61e3` | `00d3dcb9a3ee8155b416fbafe70c38510c91c75e9c7185ef12f0c5a9e6cc388a` |
 | 简体中文 ZH-CN v1.1 | 2,097,152 | `545f3c41` | `ff45d95de906168ad3de194b1bf0fc918b82207f05ee2350518b61188702bd61` |
-| 粵語香港 ZH-HK v1.0 | 2,097,152 | `c04aa284` | `ecb8fd987b1ad9eff35825af6d502c74d093b76d57e3f1b5834b80d7e9c38fd4` |
+| 粵語香港 ZH-HK v1.1 | 2,097,152 | `eee6f93c` | `267535e8ec0836d3a99781c7ca6260f8b75cb5356ce071f35903ed45aeee008b` |
 
 用 `python3 patches/ips_tool.py verify <rom.sfc>` 核對。
 
@@ -102,7 +102,7 @@ Windows 用戶可以直接跑 `patches/打補丁.bat`（需要 Python 3，可以
 patches/
   Battle_Dodge_Ball_II_ZH-TW_v1.8.ips   繁體中文補丁
   Battle_Dodge_Ball_II_ZH-CN_v1.1.ips   简体中文補丁
-  Battle_Dodge_Ball_II_ZH-HK_v1.0.ips   粵語（香港）補丁
+  Battle_Dodge_Ball_II_ZH-HK_v1.1.ips   粵語（香港）補丁
   ips_tool.py                           打補丁工具（python3，零 dependency）
   打補丁.bat                             Windows 一鍵打補丁
   IPS格式說明.txt                         IPS 格式 + 擴容說明
